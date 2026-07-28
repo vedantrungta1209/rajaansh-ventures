@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 84 52" width="168" height="104">
+  <title>Rajaansh Ventures — RV Mark</title>
+  <!-- R: vertical stem -->
+  <rect x="2"  y="2"  width="10" height="48" fill="#0F2B5B"/>
+  <!-- R: shoulder (top horizontal bar) -->
+  <rect x="12" y="2"  width="34" height="10" fill="#0F2B5B"/>
+  <!-- R: bowl right side -->
+  <rect x="36" y="12" width="10" height="26" fill="#0F2B5B"/>
+  <!-- R: mid crossbar -->
+  <rect x="12" y="28" width="34" height="10" fill="#0F2B5B"/>
+  <!-- R: diagonal leg -->
+  <polygon points="32,38 46,38 54,50 40,50" fill="#0F2B5B"/>
+  <!-- V: left arm -->
+  <polygon points="56,2 66,2 68,50 58,50" fill="#0F2B5B"/>
+  <!-- V: right arm -->
+  <polygon points="72,2 82,2 70,50 60,50" fill="#0F2B5B"/>
+</svg>

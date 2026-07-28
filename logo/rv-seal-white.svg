@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 130 130" width="260" height="260">
+  <defs>
+    <style>
+      @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@700&amp;display=swap');
+    </style>
+  </defs>
+  <title>Rajaansh Ventures — Seal Mark (White)</title>
+  <!-- Outer ring -->
+  <circle cx="65" cy="65" r="62" fill="none" stroke="#FFFFFF" stroke-width="1.8"/>
+  <!-- Inner gold ring -->
+  <circle cx="65" cy="65" r="55" fill="none" stroke="rgba(201,150,58,0.8)" stroke-width="0.6"/>
+  <!-- RV initials -->
+  <text
+    x="65" y="80"
+    font-family="Cinzel, serif"
+    font-size="52"
+    font-weight="700"
+    text-anchor="middle"
+    fill="#FFFFFF"
+    letter-spacing="4">RV</text>
+</svg>

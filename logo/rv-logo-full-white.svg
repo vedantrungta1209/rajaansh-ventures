@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 130" width="340" height="130">
+  <defs>
+    <style>
+      @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@700&amp;family=Inter:wght@400;600;700&amp;display=swap');
+    </style>
+  </defs>
+  <title>Rajaansh Ventures — Full Logo (White)</title>
+
+  <!-- Seal mark -->
+  <circle cx="65" cy="65" r="62" fill="none" stroke="#FFFFFF" stroke-width="1.8"/>
+  <circle cx="65" cy="65" r="55" fill="none" stroke="rgba(201,150,58,0.8)" stroke-width="0.6"/>
+  <text
+    x="65" y="80"
+    font-family="Cinzel, serif"
+    font-size="52"
+    font-weight="700"
+    text-anchor="middle"
+    fill="#FFFFFF"
+    letter-spacing="4">RV</text>
+
+  <!-- Vertical separator -->
+  <line x1="150" y1="28" x2="150" y2="102" stroke="rgba(255,255,255,0.2)" stroke-width="1"/>
+
+  <!-- Wordmark -->
+  <text
+    x="168" y="60"
+    font-family="Inter, sans-serif"
+    font-size="17"
+    font-weight="700"
+    letter-spacing="1.5"
+    fill="#FFFFFF">RAJAANSH</text>
+  <text
+    x="168" y="82"
+    font-family="Inter, sans-serif"
+    font-size="10"
+    font-weight="400"
+    letter-spacing="4.5"
+    fill="rgba(255,255,255,0.45)">VENTURES</text>
+</svg>

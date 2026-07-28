@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RV Logo Exploration</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,600&family=Cormorant+SC:wght@300;400;500;600;700&family=Cinzel:wght@400;500;600;700;800;900&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,400;1,700&family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,700;0,6..96,900;1,6..96,400;1,6..96,700&family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,700&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Pinyon+Script&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: #F4F4F0;
+      font-family: 'Inter', sans-serif;
+      padding: 48px 32px;
+      color: #1E293B;
+    }
+
+    h1 {
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: #94A3B8;
+      margin-bottom: 40px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 3px;
+    }
+
+    .card {
+      background: #fff;
+      padding: 48px 36px 36px;
+      cursor: pointer;
+      border: 2px solid transparent;
+      transition: border-color 0.15s, box-shadow 0.15s;
+      position: relative;
+    }
+
+    .card:hover { border-color: #0F2B5B; box-shadow: 0 0 0 4px rgba(15,43,91,0.06); }
+    .card.selected { border-color: #C9963A; }
+
+    .card-label {
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: #CBD5E1;
+      margin-bottom: 32px;
+    }
+
+    .logo-display {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 24px;
+      min-height: 140px;
+      justify-content: center;
+    }
+
+    .mark { line-height: 1; color: #0F2B5B; }
+    .wordmark-name {
+      font-family: 'Inter', sans-serif;
+      font-size: 10.5px;
+      font-weight: 600;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: #0F2B5B;
+    }
+    .wordmark-sub {
+      font-family: 'Inter', sans-serif;
+      font-size: 9px;
+      font-weight: 400;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: #94A3B8;
+      margin-top: 2px;
+    }
+
+    .card-desc {
+      font-size: 11.5px;
+      color: #94A3B8;
+      border-top: 1px solid #F1F5F9;
+      padding-top: 16px;
+      line-height: 1.6;
+    }
+
+    /* ── OPTION 1: Cormorant Garamond Italic — calligraphic elegance */
+    .opt1 .mark {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 96px;
+      font-weight: 600;
+      font-style: italic;
+      color: #0F2B5B;
+      letter-spacing: -0.04em;
+    }
+
+    /* ── OPTION 2: Cinzel — Roman inscription, stone-carved authority */
+    .opt2 .mark {
+      font-family: 'Cinzel', serif;
+      font-size: 80px;
+      font-weight: 700;
+      color: #0F2B5B;
+      letter-spacing: 0.06em;
+    }
+
+    /* ── OPTION 3: Playfair Display — high contrast editorial */
+    .opt3 .mark {
+      font-family: 'Playfair Display', serif;
+      font-size: 88px;
+      font-weight: 900;
+      color: #0F2B5B;
+      letter-spacing: -0.02em;
+    }
+
+    /* ── OPTION 4: Bodoni Moda — fashion/luxury high contrast */
+    .opt4 .mark {
+      font-family: 'Bodoni Moda', serif;
+      font-size: 84px;
+      font-weight: 900;
+      font-style: italic;
+      color: #0F2B5B;
+      letter-spacing: -0.03em;
+    }
+
+    /* ── OPTION 5: EB Garamond — old-style calligraphic */
+    .opt5 .mark {
+      font-family: 'EB Garamond', serif;
+      font-size: 96px;
+      font-weight: 800;
+      font-style: italic;
+      color: #0F2B5B;
+      letter-spacing: -0.02em;
+    }
+
+    /* ── OPTION 6: Cormorant SC — small caps, refined monogram */
+    .opt6 .mark {
+      font-family: 'Cormorant SC', serif;
+      font-size: 80px;
+      font-weight: 600;
+      color: #0F2B5B;
+      letter-spacing: 0.08em;
+    }
+
+    /* ── OPTION 7: Cinzel stacked in a circle — institutional seal */
+    .opt7 .logo-display { align-items: center; }
+    .opt7 .seal {
+      position: relative;
+      width: 130px;
+      height: 130px;
+    }
+    .opt7 .seal svg { width: 130px; height: 130px; }
+    .opt7 .seal-letters {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Cinzel', serif;
+      font-size: 48px;
+      font-weight: 700;
+      color: #0F2B5B;
+      letter-spacing: 0.04em;
+    }
+
+    /* ── OPTION 8: Pinyon Script — pure calligraphy */
+    .opt8 .mark {
+      font-family: 'Pinyon Script', cursive;
+      font-size: 100px;
+      color: #0F2B5B;
+      line-height: 0.9;
+    }
+
+    /* ── OPTION 9: Playfair italic — stacked with gold rule */
+    .opt9 .logo-display { gap: 0; }
+    .opt9 .mark-r {
+      font-family: 'Playfair Display', serif;
+      font-size: 80px;
+      font-weight: 800;
+      font-style: italic;
+      color: #0F2B5B;
+      letter-spacing: -0.03em;
+      line-height: 0.9;
+    }
+    .opt9 .mark-rule {
+      width: 64px;
+      height: 1px;
+      background: #C9963A;
+      margin: 10px 0;
+    }
+    .opt9 .mark-v {
+      font-family: 'Playfair Display', serif;
+      font-size: 80px;
+      font-weight: 800;
+      font-style: italic;
+      color: #0F2B5B;
+      letter-spacing: -0.03em;
+      line-height: 0.9;
+    }
+
+    /* ── OPTION 10: Bodoni upright — pure geometric luxury */
+    .opt10 .mark {
+      font-family: 'Bodoni Moda', serif;
+      font-size: 88px;
+      font-weight: 700;
+      color: #0F2B5B;
+      letter-spacing: 0.04em;
+    }
+
+    /* ── OPTION 11: Cormorant + thin line separator — editorial */
+    .opt11 .logo-display {
+      flex-direction: row;
+      align-items: center;
+      gap: 20px;
+    }
+    .opt11 .mark-left {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 88px;
+      font-weight: 300;
+      font-style: italic;
+      color: #0F2B5B;
+      letter-spacing: -0.02em;
+      line-height: 1;
+    }
+    .opt11 .divider {
+      width: 1px;
+      height: 80px;
+      background: #C9963A;
+      opacity: 0.7;
+      flex-shrink: 0;
+    }
+    .opt11 .mark-right {
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* ── OPTION 12: EB Garamond upright bold — classical gravitas */
+    .opt12 .mark {
+      font-family: 'EB Garamond', serif;
+      font-size: 92px;
+      font-weight: 700;
+      color: #0F2B5B;
+      letter-spacing: 0.01em;
+    }
+  </style>
+</head>
+<body>
+
+<h1>RV — Logo Direction Exploration &nbsp;·&nbsp; Click to select</h1>
+
+<div class="grid">
+
+  <!-- 1: Cormorant Italic -->
+  <div class="card opt1" onclick="select(this)">
+    <div class="card-label">A — Cormorant Garamond · Italic · 600</div>
+    <div class="logo-display">
+      <div class="mark">RV</div>
+      <div>
+        <div class="wordmark-name">Rajaansh Ventures</div>
+        <div class="wordmark-sub">Venture Builder</div>
+      </div>
+    </div>
+    <div class="card-desc">Calligraphic serif with high contrast strokes. The italic gives it warmth and motion. Classical but not stiff.</div>
+  </div>
+
+  <!-- 2: Cinzel -->
+  <div class="card opt2" onclick="select(this)">
+    <div class="card-label">B — Cinzel · 700 · Roman Inscription</div>
+    <div class="logo-display">
+      <div class="mark">RV</div>
+      <div>
+        <div class="wordmark-name">Rajaansh Ventures</div>
+        <div class="wordmark-sub">Venture Builder</div>
+      </div>
+    </div>
+    <div class="card-desc">Modelled on classical Roman stone inscriptions. Maximum authority and permanence. Very registerable.</div>
+  </div>
+
+  <!-- 3: Playfair Display 900 -->
+  <div class="card opt3" onclick="select(this)">
+    <div class="card-label">C — Playfair Display · 900 · Editorial</div>
+    <div class="logo-display">
+      <div class="mark">RV</div>
+      <div>
+        <div class="wordmark-name">Rajaansh Ventures</div>
+        <div class="wordmark-sub">Venture Builder</div>
+      </div>
+    </div>
+    <div class="card-desc">High contrast editorial serif. The extreme weight at 900 gives it boldness while the thin strokes stay refined.</div>
+  </div>
+
+  <!-- 4: Bodoni Italic -->
+  <div class="card opt4" onclick="select(this)">
+    <div class="card-label">D — Bodoni Moda · 900 Italic · Luxury</div>
+    <div class="logo-display">
+      <div class="mark">RV</div>
+      <div>
+        <div class="wordmark-name">Rajaansh Ventures</div>
+        <div class="wordmark-sub">Venture Builder</div>
+      </div>
+    </div>
+    <div class="card-desc">Extreme thin-thick contrast in italic. Fashion-house energy. The V in Bodoni italic is particularly distinctive.</div>
+  </div>
+
+  <!-- 5: EB Garamond Italic -->
+  <div class="card opt5" onclick="select(this)">
+    <div class="card-label">E — EB Garamond · 800 Italic · Old-Style</div>
+    <div class="logo-display">
+      <div class="mark">RV</div>
+      <div>
+        <div class="wordmark-name">Rajaansh Ventures</div>
+        <div class="wordmark-sub">Venture Builder</div>
+      </div>
+    </div>
+    <div class="card-desc">Warm, humanist calligraphic serif. The 800-italic pushes Garamond to its dramatic edge. Old-world gravitas.</div>
+  </div>
+
+  <!-- 6: Cormorant SC -->
+  <div class="card opt6" onclick="select(this)">
+    <div class="card-label">F — Cormorant SC · Small Caps · 600</div>
+    <div class="logo-display">
+      <div class="mark">RV</div>
+      <div>
+        <div class="wordmark-name">Rajaansh Ventures</div>
+        <div class="wordmark-sub">Venture Builder</div>
+      </div>
+    </div>
+    <div class="card-desc">Small caps cut of Cormorant — slightly more upright and formal than the italic. Elegant tracking, refined.</div>
+  </div>
+
+  <!-- 7: Cinzel in circle seal -->
+  <div class="card opt7" onclick="select(this)">
+    <div class="card-label">G — Cinzel · Circle Seal · Institutional</div>
+    <div class="logo-display">
+      <div class="seal">
+        <svg viewBox="0 0 130 130" fill="none">
+          <circle cx="65" cy="65" r="62" stroke="#0F2B5B" stroke-width="1.5"/>
+          <circle cx="65" cy="65" r="56" stroke="#C9963A" stroke-width="0.5"/>
+        </svg>
+        <div class="seal-letters">RV</div>
+      </div>
+      <div>
+        <div class="wordmark-name">Rajaansh Ventures</div>
+        <div class="wordmark-sub">Est. 2024</div>
+      </div>
+    </div>
+    <div class="card-desc">Institutional seal format. Double-ring with Cinzel initials inside. Works on letterheads, stamps, wax seals.</div>
+  </div>
+
+  <!-- 8: Pinyon Script -->
+  <div class="card opt8" onclick="select(this)">
+    <div class="card-label">H — Pinyon Script · Pure Calligraphy</div>
+    <div class="logo-display">
+      <div class="mark">RV</div>
+      <div>
+        <div class="wordmark-name">Rajaansh Ventures</div>
+        <div class="wordmark-sub">Venture Builder</div>
+      </div>
+    </div>
+    <div class="card-desc">Full calligraphy script. The R and V connect as one flowing form. Personal, distinctive, unlike any corporate logo.</div>
+  </div>
+
+  <!-- 9: Playfair stacked R / V with gold rule -->
+  <div class="card opt9" onclick="select(this)">
+    <div class="card-label">I — Playfair · Stacked R / V · Gold Rule</div>
+    <div class="logo-display">
+      <div>
+        <div class="mark-r">R</div>
+        <div class="mark-rule"></div>
+        <div class="mark-v">V</div>
+      </div>
+      <div>
+        <div class="wordmark-name">Rajaansh Ventures</div>
+        <div class="wordmark-sub">Venture Builder</div>
+      </div>
+    </div>
+    <div class="card-desc">R over V with a gold hairline rule. Echoes the hero typographic treatment of the website. Self-referential, cohesive.</div>
+  </div>
+
+  <!-- 10: Bodoni upright -->
+  <div class="card opt10" onclick="select(this)">
+    <div class="card-label">J — Bodoni Moda · 700 Upright · Clean</div>
+    <div class="logo-display">
+      <div class="mark">RV</div>
+      <div>
+        <div class="wordmark-name">Rajaansh Ventures</div>
+        <div class="wordmark-sub">Venture Builder</div>
+      </div>
+    </div>
+    <div class="card-desc">Bodoni upright — same extreme contrast as Option D but more controlled. The V's diagonals are particularly strong.</div>
+  </div>
+
+  <!-- 11: Cormorant light italic + vertical rule -->
+  <div class="card opt11" onclick="select(this)">
+    <div class="card-label">K — Cormorant · Split Monogram · Gold Line</div>
+    <div class="logo-display">
+      <div class="mark-left">R</div>
+      <div class="divider"></div>
+      <div class="mark-right">
+        <div class="mark-left" style="font-size:88px">V</div>
+      </div>
+    </div>
+    <div class="card-desc">R and V separated by a vertical gold line. Light italic weight — the opposite of bold. Understated and distinguished.</div>
+  </div>
+
+  <!-- 12: EB Garamond upright bold -->
+  <div class="card opt12" onclick="select(this)">
+    <div class="card-label">L — EB Garamond · 700 Upright · Classical</div>
+    <div class="logo-display">
+      <div class="mark">RV</div>
+      <div>
+        <div class="wordmark-name">Rajaansh Ventures</div>
+        <div class="wordmark-sub">Venture Builder</div>
+      </div>
+    </div>
+    <div class="card-desc">Garamond upright at 700 — dignified, scholarly, classical. The most understated of the serif options. Timeless.</div>
+  </div>
+
+</div>
+
+<script>
+  function select(el) {
+    document.querySelectorAll('.card').forEach(c => c.classList.remove('selected'));
+    el.classList.add('selected');
+    const label = el.querySelector('.card-label').textContent.trim();
+    console.log('Selected:', label);
+  }
+</script>
+
+</body>
+</html>

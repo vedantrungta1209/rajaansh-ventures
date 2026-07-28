@@ -1,0 +1,959 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rajaansh Ventures — Building Tomorrow's Companies</title>
+  <meta name="description" content="Rajaansh Ventures is a technology venture builder. We create, develop, and scale companies across consumer platforms, enterprise software, and AI services.">
+  <meta property="og:title" content="Rajaansh Ventures">
+  <meta property="og:description" content="Building technology companies from the ground up.">
+  <meta property="og:type" content="website">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Cinzel:wght@700&display=swap" rel="stylesheet">
+
+  <!-- Favicon: the RV mark -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 130 130'><circle cx='65' cy='65' r='62' fill='none' stroke='%230F2B5B' stroke-width='3'/><circle cx='65' cy='65' r='55' fill='none' stroke='%23C9963A' stroke-width='1'/><text x='65' y='81' font-family='serif' font-size='50' font-weight='700' text-anchor='middle' fill='%230F2B5B' letter-spacing='4'>RV</text></svg>">
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --ink:    #0A1628;
+      --navy:   #0F2B5B;
+      --steel:  #1A3F7A;
+      --ice:    #F0F4FC;
+      --gold:   #C9963A;
+      --white:  #FFFFFF;
+      --text:   #1E293B;
+      --muted:  #64748B;
+      --border: #CBD5E1;
+      --border-light: #E8EDF5;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      color: var(--text);
+      background: var(--white);
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    /* ── NAV ───────────────────────────────────────────────── */
+    .nav {
+      position: fixed;
+      inset: 0 0 auto 0;
+      z-index: 200;
+      background: rgba(255,255,255,0.94);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border-light);
+      transition: border-color 0.3s;
+    }
+
+    .nav-inner {
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 0 40px;
+      height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    /* Logo */
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      text-decoration: none;
+      flex-shrink: 0;
+    }
+
+    .nav-logo-mark { display: block; width: 42px; }
+
+    .nav-logo-text { display: flex; flex-direction: column; gap: 1px; }
+
+    .nav-logo-name {
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+      color: var(--navy);
+      line-height: 1;
+    }
+
+    .nav-logo-sub {
+      font-size: 9px;
+      font-weight: 500;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--muted);
+      line-height: 1;
+    }
+
+    /* Nav links */
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 13.5px;
+      font-weight: 500;
+      color: var(--muted);
+      text-decoration: none;
+      padding: 7px 14px;
+      border-radius: 6px;
+      transition: color 0.18s, background 0.18s;
+    }
+
+    .nav-links a:hover { color: var(--navy); background: var(--ice); }
+
+    .nav-links .nav-cta {
+      background: var(--navy);
+      color: var(--white);
+      font-weight: 600;
+    }
+
+    .nav-links .nav-cta:hover { background: var(--steel); color: var(--white); }
+
+    /* ── HERO ──────────────────────────────────────────────── */
+    .hero {
+      min-height: 100svh;
+      background: var(--ink);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 100px 32px 80px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* subtle grid texture */
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px);
+      background-size: 64px 64px;
+      pointer-events: none;
+    }
+
+    .hero-content { position: relative; z-index: 1; }
+
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.35);
+      margin-bottom: 48px;
+    }
+
+    .hero-eyebrow::before,
+    .hero-eyebrow::after {
+      content: '';
+      display: block;
+      width: 32px;
+      height: 1px;
+      background: rgba(255,255,255,0.2);
+    }
+
+    .hero-word {
+      display: block;
+      font-size: clamp(48px, 11vw, 144px);
+      font-weight: 800;
+      color: var(--white);
+      letter-spacing: -0.04em;
+      line-height: 0.88;
+    }
+
+    .hero-rule {
+      width: 56px;
+      height: 1px;
+      background: var(--gold);
+      margin: 28px auto;
+      opacity: 0.9;
+    }
+
+    .hero-tagline {
+      margin-top: 48px;
+      font-size: 13.5px;
+      font-weight: 400;
+      color: rgba(255,255,255,0.38);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    .hero-scroll {
+      position: absolute;
+      bottom: 36px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      color: rgba(255,255,255,0.22);
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+    }
+
+    .hero-scroll-line {
+      width: 1px;
+      height: 40px;
+      background: linear-gradient(to bottom, rgba(255,255,255,0.22), transparent);
+      animation: scrollPulse 2.2s ease-in-out infinite;
+    }
+
+    @keyframes scrollPulse {
+      0%, 100% { opacity: 0.4; transform: scaleY(1); transform-origin: top; }
+      50%       { opacity: 1;   transform: scaleY(0.6); transform-origin: top; }
+    }
+
+    /* ── ABOUT ─────────────────────────────────────────────── */
+    .about {
+      background: var(--white);
+      padding: 120px 40px;
+    }
+
+    .about-inner {
+      max-width: 1160px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: start;
+    }
+
+    .about-label {
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 24px;
+    }
+
+    .about-headline {
+      font-size: clamp(30px, 3.5vw, 44px);
+      font-weight: 700;
+      color: var(--navy);
+      letter-spacing: -0.025em;
+      line-height: 1.12;
+    }
+
+    .about-body {
+      padding-top: 8px;
+    }
+
+    .about-body p {
+      font-size: 16px;
+      line-height: 1.78;
+      color: var(--muted);
+      margin-bottom: 20px;
+    }
+
+    .about-body p:last-child { margin-bottom: 0; }
+
+    .about-body strong { color: var(--text); font-weight: 600; }
+
+    /* ── VENTURES ──────────────────────────────────────────── */
+    .ventures {
+      background: var(--ice);
+      padding: 120px 40px;
+    }
+
+    .ventures-inner { max-width: 1160px; margin: 0 auto; }
+
+    .ventures-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      margin-bottom: 56px;
+      gap: 32px;
+    }
+
+    .section-label {
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 18px;
+    }
+
+    .section-title {
+      font-size: clamp(28px, 3.2vw, 40px);
+      font-weight: 700;
+      color: var(--navy);
+      letter-spacing: -0.025em;
+      line-height: 1.12;
+    }
+
+    .ventures-sub {
+      font-size: 15px;
+      color: var(--muted);
+      max-width: 340px;
+      line-height: 1.7;
+      text-align: right;
+    }
+
+    /* Venture rows */
+    .venture-list { border-top: 1px solid var(--border); }
+
+    .venture-row {
+      border-bottom: 1px solid var(--border);
+      cursor: default;
+      transition: background 0.2s;
+    }
+
+    .venture-row:hover { background: white; }
+
+    .venture-row-top {
+      display: grid;
+      grid-template-columns: 52px 1fr auto auto;
+      align-items: center;
+      gap: 24px;
+      padding: 28px 0;
+    }
+
+    .venture-num {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--border);
+      letter-spacing: 0.08em;
+      font-feature-settings: 'tnum';
+    }
+
+    .venture-name {
+      font-size: 19px;
+      font-weight: 600;
+      color: var(--navy);
+      letter-spacing: -0.01em;
+    }
+
+    .venture-tags {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    .venture-tag {
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--muted);
+      background: var(--border-light);
+      padding: 4px 10px;
+      border-radius: 100px;
+      white-space: nowrap;
+    }
+
+    .venture-arrow {
+      width: 32px;
+      height: 32px;
+      border: 1px solid var(--border);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--muted);
+      transition: border-color 0.2s, color 0.2s, transform 0.2s;
+      flex-shrink: 0;
+    }
+
+    .venture-row:hover .venture-arrow {
+      border-color: var(--navy);
+      color: var(--navy);
+      transform: rotate(45deg);
+    }
+
+    .venture-desc {
+      overflow: hidden;
+      max-height: 0;
+      transition: max-height 0.32s cubic-bezier(0.4, 0, 0.2, 1),
+                  padding 0.32s cubic-bezier(0.4, 0, 0.2, 1);
+      padding: 0 0 0 76px;
+    }
+
+    .venture-row:hover .venture-desc {
+      max-height: 120px;
+      padding: 0 80px 24px 76px;
+    }
+
+    .venture-desc p {
+      font-size: 14px;
+      line-height: 1.7;
+      color: var(--muted);
+    }
+
+    /* ── STATS ─────────────────────────────────────────────── */
+    .stats {
+      background: var(--navy);
+      padding: 80px 40px;
+    }
+
+    .stats-inner {
+      max-width: 1160px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1px;
+      background: rgba(255,255,255,0.08);
+    }
+
+    .stat-item {
+      background: var(--navy);
+      padding: 48px 40px;
+      text-align: center;
+    }
+
+    .stat-value {
+      font-size: clamp(36px, 4vw, 52px);
+      font-weight: 800;
+      color: var(--white);
+      letter-spacing: -0.03em;
+      line-height: 1;
+      margin-bottom: 10px;
+    }
+
+    .stat-value span { color: var(--gold); }
+
+    .stat-label {
+      font-size: 12px;
+      font-weight: 500;
+      color: rgba(255,255,255,0.4);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    /* ── CONTACT ───────────────────────────────────────────── */
+    .contact {
+      background: var(--white);
+      padding: 120px 40px;
+    }
+
+    .contact-inner {
+      max-width: 1160px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: start;
+    }
+
+    .contact-left {}
+
+    .contact-headline {
+      font-size: clamp(28px, 3.2vw, 40px);
+      font-weight: 700;
+      color: var(--navy);
+      letter-spacing: -0.025em;
+      line-height: 1.12;
+      margin-bottom: 24px;
+    }
+
+    .contact-sub {
+      font-size: 15.5px;
+      line-height: 1.7;
+      color: var(--muted);
+      margin-bottom: 40px;
+    }
+
+    .contact-email {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--navy);
+      text-decoration: none;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 4px;
+      transition: border-color 0.2s;
+    }
+
+    .contact-email:hover { border-color: var(--navy); }
+
+    /* Form */
+    .form { display: flex; flex-direction: column; gap: 18px; }
+
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+
+    .field { display: flex; flex-direction: column; gap: 6px; }
+
+    .field label {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text);
+      letter-spacing: 0.02em;
+    }
+
+    .field input,
+    .field select,
+    .field textarea {
+      font-family: inherit;
+      font-size: 14.5px;
+      color: var(--text);
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 11px 15px;
+      outline: none;
+      transition: border-color 0.18s, box-shadow 0.18s;
+      line-height: 1.5;
+    }
+
+    .field input::placeholder,
+    .field textarea::placeholder { color: #B0BAC9; }
+
+    .field input:focus,
+    .field select:focus,
+    .field textarea:focus {
+      border-color: var(--navy);
+      box-shadow: 0 0 0 3px rgba(15,43,91,0.07);
+    }
+
+    .field textarea { resize: vertical; min-height: 110px; }
+
+    .form-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      align-self: flex-start;
+      background: var(--navy);
+      color: var(--white);
+      font-family: inherit;
+      font-size: 14.5px;
+      font-weight: 600;
+      border: none;
+      padding: 13px 28px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background 0.18s, transform 0.15s;
+    }
+
+    .form-btn:hover { background: var(--steel); transform: translateY(-1px); }
+
+    /* ── FOOTER ────────────────────────────────────────────── */
+    footer {
+      background: var(--ink);
+      padding: 48px 40px;
+    }
+
+    .footer-inner {
+      max-width: 1160px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    .footer-logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+    }
+
+    .footer-logo-name {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--white);
+    }
+
+    .footer-copy { font-size: 13px; color: rgba(255,255,255,0.3); }
+
+    .footer-links { display: flex; gap: 24px; list-style: none; }
+
+    .footer-links a {
+      font-size: 13px;
+      color: rgba(255,255,255,0.35);
+      text-decoration: none;
+      transition: color 0.18s;
+    }
+
+    .footer-links a:hover { color: rgba(255,255,255,0.75); }
+
+    /* ── SCROLL REVEAL ─────────────────────────────────────── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ── RESPONSIVE ────────────────────────────────────────── */
+    @media (max-width: 900px) {
+      .nav-links .nav-link-hide { display: none; }
+      .about-inner { grid-template-columns: 1fr; gap: 40px; }
+      .contact-inner { grid-template-columns: 1fr; gap: 48px; }
+      .stats-inner { grid-template-columns: repeat(2, 1fr); }
+      .ventures-header { flex-direction: column; align-items: flex-start; }
+      .ventures-sub { text-align: left; }
+    }
+
+    @media (max-width: 640px) {
+      .nav-inner { padding: 0 20px; }
+      .hero { padding: 80px 20px 70px; }
+      .about, .ventures, .contact { padding: 80px 20px; }
+      .stats { padding: 60px 20px; }
+      footer { padding: 40px 20px; }
+      .venture-row-top { grid-template-columns: 40px 1fr auto; gap: 12px; }
+      .venture-tags { display: none; }
+      .venture-row:hover .venture-desc { padding: 0 20px 20px 52px; }
+      .venture-desc { padding-left: 52px; }
+      .form-row { grid-template-columns: 1fr; }
+      .stats-inner { grid-template-columns: 1fr 1fr; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { transition: none !important; animation: none !important; }
+      .reveal { opacity: 1; transform: none; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ── NAV ──────────────────────────────────────────────── -->
+<nav class="nav" role="banner">
+  <div class="nav-inner">
+    <a href="#" class="nav-logo" aria-label="Rajaansh Ventures home">
+      <!-- RV Seal mark -->
+      <svg class="nav-logo-mark" viewBox="0 0 130 130" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <circle cx="65" cy="65" r="62" fill="none" stroke="#0F2B5B" stroke-width="2.5"/>
+        <circle cx="65" cy="65" r="55" fill="none" stroke="#C9963A" stroke-width="0.8"/>
+        <text x="65" y="81" font-family="Cinzel, serif" font-size="50" font-weight="700" text-anchor="middle" fill="#0F2B5B" letter-spacing="4">RV</text>
+      </svg>
+      <div class="nav-logo-text">
+        <span class="nav-logo-name">Rajaansh Ventures</span>
+        <span class="nav-logo-sub">Venture Builder</span>
+      </div>
+    </a>
+    <ul class="nav-links" role="list">
+      <li><a href="#about"    class="nav-link-hide">About</a></li>
+      <li><a href="#ventures" class="nav-link-hide">Ventures</a></li>
+      <li><a href="#contact"  class="nav-cta">Get in Touch</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- ── HERO ─────────────────────────────────────────────── -->
+<section class="hero" id="home" aria-label="Hero">
+  <div class="hero-content">
+    <div class="hero-eyebrow">Venture Builder · Technology · India</div>
+    <div aria-label="Rajaansh Ventures">
+      <span class="hero-word">RAJAANSH</span>
+      <div class="hero-rule" aria-hidden="true"></div>
+      <span class="hero-word">VENTURES</span>
+    </div>
+    <p class="hero-tagline">Building technology companies from the ground up</p>
+  </div>
+  <div class="hero-scroll" aria-hidden="true">
+    <div class="hero-scroll-line"></div>
+    <span>Scroll</span>
+  </div>
+</section>
+
+<!-- ── ABOUT ─────────────────────────────────────────────── -->
+<section class="about" id="about">
+  <div class="about-inner">
+    <div class="reveal">
+      <div class="about-label">Who We Are</div>
+      <h1 class="about-headline">We don't just build products — we build companies.</h1>
+    </div>
+    <div class="about-body reveal" style="transition-delay:0.12s">
+      <p>
+        Rajaansh Ventures is a <strong>technology venture builder</strong> — we create, develop, and scale companies from the ground up. Every venture we launch is designed to be market-ready, scalable, and built to last.
+      </p>
+      <p>
+        We combine deep technology execution with product thinking and business acumen. Our approach is founder-driven and outcome-first. We own the full stack — from the first line of code to the first paying customer — and we don't hand off what we started.
+      </p>
+      <p>
+        Operating out of India, we build for real markets with real problems: consumer platforms that change how people live, enterprise software that removes friction from operations, and platform services that open new opportunities for businesses.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ── VENTURES ──────────────────────────────────────────── -->
+<section class="ventures" id="ventures">
+  <div class="ventures-inner">
+    <div class="ventures-header reveal">
+      <div>
+        <div class="section-label">What We Build</div>
+        <h2 class="section-title">Five areas.<br>One approach.</h2>
+      </div>
+      <p class="ventures-sub">
+        From consumer apps to enterprise platforms, we build end-to-end and own the outcome.
+      </p>
+    </div>
+
+    <div class="venture-list" role="list">
+
+      <div class="venture-row reveal" role="listitem">
+        <div class="venture-row-top">
+          <span class="venture-num">01</span>
+          <span class="venture-name">Consumer Platforms</span>
+          <div class="venture-tags">
+            <span class="venture-tag">Vee</span>
+            <span class="venture-tag">Food & Social</span>
+            <span class="venture-tag">Live</span>
+          </div>
+          <div class="venture-arrow" aria-hidden="true">
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+              <path d="M3 11L11 3M11 3H5M11 3v6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+        </div>
+        <div class="venture-desc">
+          <p>Subscription-first consumer apps built for India. Vee is a zero-commission food delivery platform with social discovery features — Vibe check-ins, group ordering, and live venue events — built to make dining a shared experience, not just a transaction.</p>
+        </div>
+      </div>
+
+      <div class="venture-row reveal" role="listitem" style="transition-delay:0.06s">
+        <div class="venture-row-top">
+          <span class="venture-num">02</span>
+          <span class="venture-name">Cross-Network Platforms</span>
+          <div class="venture-tags">
+            <span class="venture-tag">MahaYukti</span>
+            <span class="venture-tag">AI & Media</span>
+            <span class="venture-tag">Live</span>
+          </div>
+          <div class="venture-arrow" aria-hidden="true">
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+              <path d="M3 11L11 3M11 3H5M11 3v6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+        </div>
+        <div class="venture-desc">
+          <p>MahaYukti is our AI-driven multi-channel content and advisory network. It enables professionals, creators, and businesses to build authority and distribute their presence intelligently across platforms — from LinkedIn to YouTube to Instagram.</p>
+        </div>
+      </div>
+
+      <div class="venture-row reveal" role="listitem" style="transition-delay:0.12s">
+        <div class="venture-row-top">
+          <span class="venture-num">03</span>
+          <span class="venture-name">SaaS Solutions</span>
+          <div class="venture-tags">
+            <span class="venture-tag">B2B Software</span>
+            <span class="venture-tag">Vertical SaaS</span>
+            <span class="venture-tag">Live</span>
+          </div>
+          <div class="venture-arrow" aria-hidden="true">
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+              <path d="M3 11L11 3M11 3H5M11 3v6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+        </div>
+        <div class="venture-desc">
+          <p>Purpose-built software for specific industry verticals. From automated lead intelligence and outreach engines to ERP and workflow automation — we turn operational complexity into competitive advantage for businesses that can't afford to wait on generic tools.</p>
+        </div>
+      </div>
+
+      <div class="venture-row reveal" role="listitem" style="transition-delay:0.18s">
+        <div class="venture-row-top">
+          <span class="venture-num">04</span>
+          <span class="venture-name">Custom Technology Projects</span>
+          <div class="venture-tags">
+            <span class="venture-tag">End-to-End Build</span>
+            <span class="venture-tag">Open</span>
+          </div>
+          <div class="venture-arrow" aria-hidden="true">
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+              <path d="M3 11L11 3M11 3H5M11 3v6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+        </div>
+        <div class="venture-desc">
+          <p>We take on custom technology builds for businesses that need a senior technical partner, not a vendor. From product architecture to production deployment — web, mobile, backend, AI integrations. We deliver systems that are built to scale, not just to demo.</p>
+        </div>
+      </div>
+
+      <div class="venture-row reveal" role="listitem" style="transition-delay:0.24s">
+        <div class="venture-row-top">
+          <span class="venture-num">05</span>
+          <span class="venture-name">Integrated Facility Management</span>
+          <div class="venture-tags">
+            <span class="venture-tag">Enterprise</span>
+            <span class="venture-tag">In Development</span>
+          </div>
+          <div class="venture-arrow" aria-hidden="true">
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+              <path d="M3 11L11 3M11 3H5M11 3v6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+        </div>
+        <div class="venture-desc">
+          <p>A unified platform for managing facilities, assets, workforce scheduling, and operations. Built for organisations — campuses, hospitals, commercial properties, manufacturing units — that need real-time control and visibility across locations, under one roof.</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ── STATS ─────────────────────────────────────────────── -->
+<div class="stats" aria-label="Key figures">
+  <div class="stats-inner">
+    <div class="stat-item reveal">
+      <div class="stat-value">5<span>+</span></div>
+      <div class="stat-label">Ventures Built</div>
+    </div>
+    <div class="stat-item reveal" style="transition-delay:0.08s">
+      <div class="stat-value">3</div>
+      <div class="stat-label">Live Products</div>
+    </div>
+    <div class="stat-item reveal" style="transition-delay:0.16s">
+      <div class="stat-value">100<span>%</span></div>
+      <div class="stat-label">In-House Stack</div>
+    </div>
+    <div class="stat-item reveal" style="transition-delay:0.24s">
+      <div class="stat-value">2024</div>
+      <div class="stat-label">Founded</div>
+    </div>
+  </div>
+</div>
+
+<!-- ── CONTACT ────────────────────────────────────────────── -->
+<section class="contact" id="contact">
+  <div class="contact-inner">
+    <div class="reveal">
+      <div class="section-label">Get in Touch</div>
+      <h2 class="contact-headline">Let's build something together.</h2>
+      <p class="contact-sub">
+        Whether you want to explore a partnership, commission a project, or learn more about what we're building — we'd like to hear from you.
+      </p>
+      <a href="mailto:info@rajaanshventures.com" class="contact-email">
+        info@rajaanshventures.com
+        <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+          <path d="M3 11L11 3M11 3H5M11 3v6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </a>
+    </div>
+
+    <form class="form reveal" style="transition-delay:0.12s" onsubmit="handleSubmit(event)" novalidate>
+      <div class="form-row">
+        <div class="field">
+          <label for="name">Name</label>
+          <input type="text" id="name" name="name" placeholder="Rahul Sharma" required autocomplete="name">
+        </div>
+        <div class="field">
+          <label for="email">Email</label>
+          <input type="email" id="email" name="email" placeholder="rahul@company.com" required autocomplete="email">
+        </div>
+      </div>
+      <div class="field">
+        <label for="interest">Area of interest</label>
+        <select id="interest" name="interest">
+          <option value="">Select...</option>
+          <option>Consumer Platform (Vee)</option>
+          <option>Cross-Network Platform (MahaYukti)</option>
+          <option>SaaS Solutions</option>
+          <option>Custom Technology Project</option>
+          <option>Facility Management Software</option>
+          <option>Partnership or Investment</option>
+          <option>Other</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="message">Message</label>
+        <textarea id="message" name="message" placeholder="Tell us what you have in mind." required></textarea>
+      </div>
+      <button type="submit" class="form-btn">
+        Send message
+        <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+          <path d="M3 11L11 3M11 3H5M11 3v6" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </button>
+    </form>
+  </div>
+</section>
+
+<!-- ── FOOTER ─────────────────────────────────────────────── -->
+<footer>
+  <div class="footer-inner">
+    <a href="#" class="footer-logo">
+      <svg width="32" height="32" viewBox="0 0 130 130" fill="none" aria-hidden="true">
+        <circle cx="65" cy="65" r="62" fill="none" stroke="rgba(255,255,255,0.6)" stroke-width="2.5"/>
+        <circle cx="65" cy="65" r="55" fill="none" stroke="rgba(201,150,58,0.6)" stroke-width="0.8"/>
+        <text x="65" y="81" font-family="Cinzel, serif" font-size="50" font-weight="700" text-anchor="middle" fill="rgba(255,255,255,0.7)" letter-spacing="4">RV</text>
+      </svg>
+      <span class="footer-logo-name">Rajaansh Ventures</span>
+    </a>
+    <span class="footer-copy">© 2026 Rajaansh Ventures Pvt. Ltd.</span>
+    <ul class="footer-links" role="list">
+      <li><a href="mailto:info@rajaanshventures.com">Contact</a></li>
+      <li><a href="#ventures">Ventures</a></li>
+    </ul>
+  </div>
+</footer>
+
+<script>
+  // Scroll reveal
+  const observer = new IntersectionObserver(
+    (entries) => entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); } }),
+    { threshold: 0.12 }
+  );
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+  // Contact form
+  async function handleSubmit(e) {
+    e.preventDefault();
+    const btn = e.target.querySelector('.form-btn');
+    const original = btn.innerHTML;
+    btn.textContent = 'Sending…';
+    btn.disabled = true;
+
+    const payload = {
+      name: e.target.name.value,
+      email: e.target.email.value,
+      interest: e.target.interest.value,
+      message: e.target.message.value,
+    };
+
+    try {
+      const res = await fetch('/api/contact', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload),
+      });
+      if (!res.ok) throw new Error();
+      btn.textContent = 'Message sent ✓';
+      btn.style.background = '#16a34a';
+      e.target.reset();
+    } catch {
+      btn.textContent = 'Failed — email us directly';
+      btn.style.background = '#dc2626';
+    }
+
+    setTimeout(() => {
+      btn.innerHTML = original;
+      btn.style.background = '';
+      btn.disabled = false;
+    }, 4500);
+  }
+</script>
+</body>
+</html>
